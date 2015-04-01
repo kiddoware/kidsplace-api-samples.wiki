@@ -4,9 +4,9 @@
 
 This is Kids Place API Advanced Usage Guide. You need to set up your project as describe in [http://code.google.com/p/kidsplace-api-samples/#basic_setup basic setup] before using all the features described here.
 
-If you have any question or comment regarding ACRA, post a message on the [http://groups.google.com/group/kids-place-sdk-group Discussion Group].
+If you have any question or comment regarding SDK, post a message on the [https://github.com/kiddoware/kidsplace-api-samples/issues Issues List].
 
-For sample source code for advanced integration please refer [https://github.com/kiddoware/kidsplace-api-samples/tree/master/samples/advanced] project code.
+For sample source code for advanced integration please refer [https://github.com/kiddoware/kidsplace-api-samples/tree/master/samples/advanced Advanced] project code.
 
 = User Interaction =
 
