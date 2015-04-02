@@ -18,27 +18,27 @@ For sample source code for advanced integration please refer [Advanced](https://
 
  * Before starting Kids Place app, display a simple dialog asking them if they would like to start Kids Place. This will make sure that even if they have enabled the child lock settings, they can still choose to not run Kids Place from your app. 
 
-        	private void showStartKPMessage() {
+        private void showStartKPMessage() {
 		if (startKPdlg != null && startKPdlg.isShowing()) {
 			startKPdlg.dismiss();
 			startKPdlg = null;
 		}
-		startKPdlg = new AlertDialog.Builder(this)
-				.setTitle(R.string.startKPTitle)
-				.setMessage(R.string.startKPMsg)
-				.setPositiveButton(R.string.yesBtn,
-						new DialogInterface.OnClickListener() {
-							public void onClick(DialogInterface dialog,
-									int whichButton) {
-								try {
-									dialog.dismiss();
-									    
-                                                                      Utility.handleKPIntegration(getActivity());
-								} catch (Exception ex) {
-								}
+		startKPdlg = 
+                    new AlertDialog.Builder(this)
+		        .setTitle(R.string.startKPTitle)
+			.setMessage(R.string.startKPMsg)
+			.setPositiveButton(R.string.yesBtn,
+			        new DialogInterface.OnClickListener() {
+					public void onClick(DialogInterface dialog,
+						int whichButton) {
+							try {
+							dialog.dismiss();                                
+                                                         Utility.handleKPIntegration(getActivity());
+							} catch (Exception ex) {
 							}
-						})
-				.setNegativeButton(R.string.cancelBtn,
+					}
+			})
+			.setNegativeButton(R.string.cancelBtn,
 						new DialogInterface.OnClickListener() {
 							public void onClick(DialogInterface dialog,
 									int whichButton) {
