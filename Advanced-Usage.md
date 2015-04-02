@@ -52,13 +52,13 @@ For sample source code for advanced integration please refer [Advanced](https://
 						}).show();
 	           }      
 
-= Limiting access to kids from certain areas of app =
+## Limiting access to kids from certain areas of app
  * You can prevent certain part of your app like settings; in-app purchases etc by password protecting it so that only parents can access it. Kids Place API makes it easy for app developers and parents by authenticating against PIN already set up by parents for kids. This prevents app developers for implementing an authentication infrastructure and for parents to remember multiple PIN. 
 
-## Create new layout for PIN prompt
+### Create new layout for PIN prompt
 
-``<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    <?xml version="1.0" encoding="utf-8"?>
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
 	android:id="@+id/toast_layout_root" android:layout_width="fill_parent"
 	android:layout_height="wrap_content" 
 	android:orientation="vertical">
@@ -82,9 +82,9 @@ For sample source code for advanced integration please refer [Advanced](https://
 	    android:layout_marginTop="3dp"
 	    android:text="@string/forgotPin"
 	    android:textSize="12.0sp" />
-</LinearLayout>``
+    </LinearLayout>
 
-  # Add following method to the activity from where you want to prompt user to enter for PIN.
+### Add following method to the activity from where you want to prompt user to enter for PIN.
 
 	private void showPasswordFields() {
 		passwordDialog = null;
