@@ -1,14 +1,13 @@
-#Advanced Usage Guide 
+# Advanced Usage Guide 
+## Introduction
 
-= Introduction =
+This is Kids Place API Advanced Usage Guide. You need to set up your project as describe in [basic setup] (http://code.google.com/p/kidsplace-api-samples/#basic_setup ) before using all the features described here.
 
-This is Kids Place API Advanced Usage Guide. You need to set up your project as describe in [http://code.google.com/p/kidsplace-api-samples/#basic_setup basic setup] before using all the features described here.
+If you have any question or comment regarding SDK, post a message on the [Issues List](https://github.com/kiddoware/kidsplace-api-samples/issues).
 
-If you have any question or comment regarding SDK, post a message on the [https://github.com/kiddoware/kidsplace-api-samples/issues Issues List].
+For sample source code for advanced integration please refer [Advanced](https://github.com/kiddoware/kidsplace-api-samples/tree/master/samples/advanced ) project code.
 
-For sample source code for advanced integration please refer [https://github.com/kiddoware/kidsplace-api-samples/tree/master/samples/advanced Advanced] project code.
-
-= User Interaction =
+## User Interaction
 
  * Provide a setting in your app to enable child lock. This will give user an option to choose if they would like to childproof your Android app. Add to your preferences xml file a CheckBoxPreference (checking it enables child lock) :
 
@@ -18,49 +17,45 @@ For sample source code for advanced integration please refer [https://github.com
 
 
  * Before starting Kids Place app, display a simple dialog asking them if they would like to start Kids Place. This will make sure that even if they have enabled the child lock settings, they can still choose to not run Kids Place from your app. 
-``
-	private void showStartKPMessage() {
-		if (startKPdlg != null && startKPdlg.isShowing()) {
-			startKPdlg.dismiss();
-			startKPdlg = null;
-		}
-		startKPdlg = new AlertDialog.Builder(this)
-				.setTitle(R.string.startKPTitle)
-				.setMessage(R.string.startKPMsg)
-				.setPositiveButton(R.string.yesBtn,
-						new DialogInterface.OnClickListener() {
 
-							public void onClick(DialogInterface dialog,
-									int whichButton) {
-								try {
-									dialog.dismiss();
-									Utility.handleKPIntegration(getActivity());
-
-								} catch (Exception ex) {
-
-								}
+private void showStartKPMessage() {
+	if (startKPdlg != null && startKPdlg.isShowing()) {
+		startKPdlg.dismiss();
+		startKPdlg = null;
+	}
+	startKPdlg = new AlertDialog.Builder(this)
+			.setTitle(R.string.startKPTitle)
+			.setMessage(R.string.startKPMsg)
+			.setPositiveButton(R.string.yesBtn,
+					new DialogInterface.OnClickListener() {
+						public void onClick(DialogInterface dialog,
+								int whichButton) {
+							try {
+								dialog.dismiss();
+								Utility.handleKPIntegration(getActivity());
+							} catch (Exception ex) {
 							}
-						})
-				.setNegativeButton(R.string.cancelBtn,
-						new DialogInterface.OnClickListener() {
-							public void onClick(DialogInterface dialog,
-									int whichButton) {
-								// Canceled.
-								try {
-									dialog.dismiss();
-									Utility.setRunningStandAlone(true);
-								} catch (Exception ex) {
-
-								}
+						}
+					})
+			.setNegativeButton(R.string.cancelBtn,
+					new DialogInterface.OnClickListener() {
+						public void onClick(DialogInterface dialog,
+								int whichButton) {
+							// Canceled.
+							try {
+								dialog.dismiss();
+								Utility.setRunningStandAlone(true);
+							} catch (Exception ex) {
 							}
-						}).show();
-	}``
+						}
+					}).show();
+}
 = Limiting access to kids from certain areas of app =
  * You can prevent certain part of your app like settings; in-app purchases etc by password protecting it so that only parents can access it. Kids Place API makes it easy for app developers and parents by authenticating against PIN already set up by parents for kids. This prevents app developers for implementing an authentication infrastructure and for parents to remember multiple PIN. 
 
-  # Create new layout for PIN prompt
+## Create new layout for PIN prompt
 
-<?xml version="1.0" encoding="utf-8"?>
+``<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
 	android:id="@+id/toast_layout_root" android:layout_width="fill_parent"
 	android:layout_height="wrap_content" 
@@ -78,8 +73,6 @@ For sample source code for advanced integration please refer [https://github.com
 			android:layout_height="wrap_content" android:id="@+id/pin_hintTextView"
 			android:text="" />
 	</LinearLayout>
-
-
 	<TextView
 	    android:id="@+id/textViewForgotPin"
 	    android:layout_width="wrap_content"
@@ -87,8 +80,8 @@ For sample source code for advanced integration please refer [https://github.com
 	    android:layout_marginTop="3dp"
 	    android:text="@string/forgotPin"
 	    android:textSize="12.0sp" />
+</LinearLayout>``
 
-</LinearLayout>
   # Add following method to the activity from where you want to prompt user to enter for PIN.
 
 	private void showPasswordFields() {
