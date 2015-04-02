@@ -1,7 +1,7 @@
 # Advanced Usage Guide 
 ## Introduction
 
-This is Kids Place API Advanced Usage Guide. You need to set up your project as describe in [basic setup] (http://code.google.com/p/kidsplace-api-samples/#basic_setup ) before using all the features described here.
+This is Kids Place API Advanced Usage Guide. You need to set up your project as describe in [basic setup] (https://github.com/kiddoware/kidsplace-api-samples/wiki/Basic-Setup) before using all the features described here.
 
 If you have any question or comment regarding SDK, post a message on the [Issues List](https://github.com/kiddoware/kidsplace-api-samples/issues).
 
